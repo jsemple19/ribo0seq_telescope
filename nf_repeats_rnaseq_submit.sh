@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --time=2-00:00:00
+#SBATCH --time=1-15:00:00
 #SBATCH --mem-per-cpu=4G
 #SBATCH --ntasks=1
 
@@ -10,10 +10,10 @@ source $CONDA_ACTIVATE env_nf
 export NXF_JVM_ARGS="-XX:InitialRAMPercentage=25 -XX:MaxRAMPercentage=75"
 
 genomeVer=WS295
-genomeDir=/mnt/external.data/MeisterLab/publicData/genomes/${genomeVer}
-genomeFile=${genomeDir}/c_elegans.PRJNA13758.${genomeVer}.genomic.fa
+genomeDir=/mnt/external.data/MeisterLab/publicData/genomes/
+genomeFile=${genomeDir}/${genomeVer}/c_elegans.PRJNA13758.${genomeVer}.genomic.fa
 #gtfFile=${genomeDir}/c_elegans.PRJNA13758.${genomeVer}.canonical_geneset.gtf
-gtfFile=${genomeDir}/../dfam35/WS295_canonicalgenes_Dfam3.5nr_repeats.gtf
+gtfFile=${genomeDir}/dfam35/WS295_canonicalgenes_Dfam3.5nr_repeats.gtf
 
 
 WORK_DIR=/mnt/external.data/MeisterLab/FischleLab_KarthikEswara/ribo0seq_telescope
@@ -26,8 +26,7 @@ CONFIG_FILE=/mnt/external.data/MeisterLab/nf-core/unibe_izb.config
 #salmonArgs='--seqBias --gcBias'
 # consider adding '--softclipOverhangs --numBootstraps 30' 
 
-nextflow run nf-core/rnaseq -profile singularity -r 3.22.2 --input ${WORK_DIR}/samplesheet.csv --multiqc_title multiqc_rnaseq --outdir $WORK_DIR -c $CONFIG_FILE --fasta $genomeFile --gtf $gtfFile --extra_star_align_args '--outFilterMultimapNmax 100 --winAnchorMultimapNmax 100 --alignIntronMax 100000 --outFilterMismatchNoverLmax 0.04' 
+nextflow run nf-core/rnaseq -profile singularity -r 3.26.0 --input ${WORK_DIR}/samplesheet.csv --multiqc_title multiqc_rnaseq --outdir $WORK_DIR -c $CONFIG_FILE --fasta $genomeFile --gtf $gtfFile --extra_star_align_args '--outFilterMultimapNmax 100 --winAnchorMultimapNmax 100 --alignIntronMax 100000 --outFilterMismatchNoverLmax 0.04' --pseudo_aligner kallisto 
 
-# this script was not run, but the star suggestions would be the ones above, slightly more detail than TEtranscripts which is what i used in my analysis
+
 # Mapping recommendations from Schwarz, Robert, Philipp Koch, Jeanne Wilbrandt, and Steve Hoffmann. 2022. “Locus-Specific Expression Analysis of Transposable Elements.” Briefings in Bioinformatics 23 (1): bbab417.
-

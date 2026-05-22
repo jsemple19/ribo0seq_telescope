@@ -1,10 +1,10 @@
 #!/bin/bash
-#SBATCH --time=2-00:00:00
+#SBATCH --time=0-12:00:00
 #SBATCH --cpus-per-task=2
-#SBATCH --array=1%9
-#SBATCH --mem-per-cpu=16G
+#SBATCH --array=9
+#SBATCH --mem-per-cpu=64G
 
-TMPDIR=/scratch/jsemple/tmp
+TMPDIR=/scratch/jsemple/tmp_tele_$SLURM_ARRAY_TASK_ID
 mkdir -p $TMPDIR
 
 genomeVer=WS295
@@ -46,8 +46,9 @@ fi
 mkdir -p $WORK_DIR/telescope/$sample_name
 echo "running telescope for " $namesorted
 # need --cleanenv to use container R rather than system R
-singularity exec --cleanenv --bind ${genomeDir} $TELESCOPE_SIF telescope assign $WORK_DIR/bam/$namesorted  $gtfFile --outdir $WORK_DIR/telescope/$sample_name --exp_tag $sample_name --tempdir $TMPDIR --attribute gene_id 
-#--stranded_mode RF 
+singularity exec --cleanenv --bind ${genomeDir} $TELESCOPE_SIF telescope assign $WORK_DIR/bam/$namesorted  $gtfFile --outdir $WORK_DIR/telescope/$sample_name --exp_tag $sample_name --tempdir $TMPDIR --attribute gene_id --updated_sam
 
+echo "telescope run finished" && date
 
 rm -rf $TMPDIR
+echo "tmpdir cleanup finished" && date
